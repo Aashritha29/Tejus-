@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital Portal - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🏥 Smart Hospital Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="/dashboard" class="nav-link active" data-i18n="dashboard">Dashboard</a>
+                <a href="/appointments" class="nav-link" data-i18n="appointments">Appointments</a>
+                <div class="user-menu">
+                    <div class="profile-dropdown">
+                        <button class="profile-icon-btn" onclick="toggleProfileDropdown()" title="View Profile">
+                            <span class="profile-icon">👤</span>
+                            <span id="userNameDisplay" class="user-name"></span>
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div id="profileDropdownMenu" class="dropdown-menu" style="display: none;">
+                            <a href="/profile" class="dropdown-item" onclick="closeProfileDropdown()">
+                                <span>⚙️</span> <span data-i18n="settings">Settings</span>
+                            </a>
+                            <button class="dropdown-item" onclick="logout()">
+                                <span>🚪</span> <span data-i18n="logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="language-selector">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h2 data-i18n="welcomeBack">Welcome back, <span id="patientName">Patient</span>!</h2>
+                <p data-i18n="dashboardSubtitle">Manage your health records and appointments</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3 data-i18n="quickActions">Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="/appointments" class="btn btn-primary" data-i18n="bookAppointment">Book Appointment</a>
+                        <button class="btn btn-secondary" onclick="openReportUpload()" data-i18n="uploadReport">Upload Report</button>
+                        <button class="btn btn-secondary" onclick="openChatbot()" data-i18n="chatWithBot">Chat with Bot</button>
+                        <button class="btn btn-secondary" onclick="showNearbyHospitals()" data-i18n="nearbyHospitals">Nearby Hospitals</button>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="card">
+                    <h3 data-i18n="upcomingAppointments">Upcoming Appointments</h3>
+                    <div id="upcomingAppointments" class="appointments-list">
+                        <p data-i18n="loading">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Recent Reports -->
+                <div class="card">
+                    <h3 data-i18n="recentReports">Recent Medical Reports</h3>
+                    <div id="recentReports" class="reports-list">
+                        <p data-i18n="loading">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Active Prescriptions -->
+                <div class="card">
+                    <h3 data-i18n="activePrescriptions">Active Prescriptions</h3>
+                    <div id="activePrescriptions" class="prescriptions-list">
+                        <p data-i18n="loading">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Upload Modal -->
+            <div id="reportUploadModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeReportUpload()">&times;</span>
+                    <h3 data-i18n="uploadMedicalReport">Upload Medical Report</h3>
+                    <form id="reportUploadForm">
+                        <div class="form-group">
+                            <label data-i18n="reportType">Report Type</label>
+                            <select id="reportType" name="reportType" required>
+                                <option value="Blood Test" data-i18n="bloodTest">Blood Test</option>
+                                <option value="X-Ray" data-i18n="xray">X-Ray</option>
+                                <option value="CT Scan" data-i18n="ctScan">CT Scan</option>
+                                <option value="MRI" data-i18n="mri">MRI</option>
+                                <option value="General" data-i18n="general">General</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="description">Description (Optional)</label>
+                            <textarea id="reportDescription" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="selectFile">Select File (PDF/Image)</label>
+                            <input type="file" id="reportFile" name="report" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-i18n="uploadButton">Upload</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Chatbot Modal -->
+            <div id="chatbotModal" class="modal" style="display: none;">
+                <div class="modal-content chatbot-modal">
+                    <span class="close" onclick="closeChatbot()">&times;</span>
+                    <h3 data-i18n="medicalAssistant">Medical Assistant</h3>
+                    <div id="chatbotMessages" class="chatbot-messages"></div>
+                    <div class="chatbot-input">
+                        <input type="text" id="chatbotInput" placeholder="Ask about your reports or health..." data-i18n-placeholder="chatbotPlaceholder">
+                        <button onclick="sendChatbotMessage()" class="btn btn-primary" data-i18n="send">Send</button>
+                        <button onclick="readLastBotMessage()" class="btn btn-secondary" data-i18n="voice">🔊 Voice</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Hospitals Modal -->
+            <div id="nearbyHospitalsModal" class="modal" style="display: none;">
+                <div class="modal-content large-modal">
+                    <span class="close" onclick="closeNearbyHospitals()">&times;</span>
+                    <h3 data-i18n="nearbyHospitals">Nearby Hospitals</h3>
+                    <!-- Search Bar -->
+                    <div class="map-search-container">
+                        <input type="text" id="locationSearchInput" placeholder="Search location (e.g., L.B. Nagar, Vanasthalipuram)" class="map-search-input">
+                        <button onclick="searchLocation()" class="btn btn-primary btn-small">Search</button>
+                        <button onclick="useMyLocation()" class="btn btn-secondary btn-small">📍 Use My Location</button>
+                    </div>
+                    <div id="mapContainer" class="leaflet-map-container"></div>
+                    <p class="info-text" data-i18n="mapNote">Search for locations or use your current location</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Smart Hospital Portal. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    
+    <script src="/js/i18n.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/voiceCall.js"></script>
+    <script src="/js/reportSummarizer.js"></script>
+    <script src="/js/chatbot.js"></script>
+    <script src="/js/main.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+</body>
+</html>
+

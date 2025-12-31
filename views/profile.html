@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital Portal - Profile</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🏥 Smart Hospital Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="/dashboard" class="nav-link" data-i18n="dashboard">Dashboard</a>
+                <a href="/appointments" class="nav-link" data-i18n="appointments">Appointments</a>
+                <div class="user-menu">
+                    <div class="profile-dropdown">
+                        <button class="profile-icon-btn active" onclick="toggleProfileDropdown()" title="View Profile">
+                            <span class="profile-icon">👤</span>
+                            <span id="userNameDisplay" class="user-name"></span>
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div id="profileDropdownMenu" class="dropdown-menu" style="display: none;">
+                            <a href="/profile" class="dropdown-item active" onclick="closeProfileDropdown()">
+                                <span>⚙️</span> <span data-i18n="settings">Settings</span>
+                            </a>
+                            <button class="dropdown-item" onclick="logout()">
+                                <span>🚪</span> <span data-i18n="logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="language-selector">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 data-i18n="myProfile">My Profile</h2>
+                <p data-i18n="profileSubtitle">Update your personal information</p>
+            </div>
+
+            <div class="card">
+                <h3 data-i18n="personalInformation">Personal Information</h3>
+                <form id="profileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileName" data-i18n="nameLabel">Full Name</label>
+                            <input type="text" id="profileName" name="name" required 
+                                   data-i18n-placeholder="namePlaceholder" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileAge" data-i18n="ageLabel">Age</label>
+                            <input type="number" id="profileAge" name="age" min="1" max="120" required 
+                                   data-i18n-placeholder="agePlaceholder" placeholder="Enter your age">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileGender" data-i18n="genderLabel">Gender</label>
+                            <select id="profileGender" name="gender" required>
+                                <option value="" data-i18n="selectGender">Select Gender</option>
+                                <option value="Male" data-i18n="male">Male</option>
+                                <option value="Female" data-i18n="female">Female</option>
+                                <option value="Other" data-i18n="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profilePhone" data-i18n="phoneLabel">Phone Number</label>
+                            <input type="tel" id="profilePhone" name="phone" pattern="[0-9]{10}" required 
+                                   data-i18n-placeholder="phonePlaceholder" placeholder="10-digit phone number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail" data-i18n="emailLabel">Email Address</label>
+                        <input type="email" id="profileEmail" name="email" required 
+                               data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profilePassword" data-i18n="passwordLabel">Password</label>
+                        <input type="password" id="profilePassword" name="password" minlength="6"
+                               data-i18n-placeholder="passwordPlaceholder" 
+                               placeholder="Leave blank to keep current password">
+                        <small class="form-hint" data-i18n="passwordHint">Leave blank if you don't want to change your password</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" data-i18n="updateProfile">Update Profile</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadProfile()" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+                
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <div id="successMessage" class="success-message" style="display: none;"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Smart Hospital Portal. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital Portal - Appointments</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🏥 Smart Hospital Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="/dashboard" class="nav-link" data-i18n="dashboard">Dashboard</a>
+                <a href="/appointments" class="nav-link active" data-i18n="appointments">Appointments</a>
+                <div class="user-menu">
+                    <div class="profile-dropdown">
+                        <button class="profile-icon-btn" onclick="toggleProfileDropdown()" title="View Profile">
+                            <span class="profile-icon">👤</span>
+                            <span id="userNameDisplay" class="user-name"></span>
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+                        <div id="profileDropdownMenu" class="dropdown-menu" style="display: none;">
+                            <a href="/profile" class="dropdown-item" onclick="closeProfileDropdown()">
+                                <span>⚙️</span> <span data-i18n="settings">Settings</span>
+                            </a>
+                            <button class="dropdown-item" onclick="logout()">
+                                <span>🚪</span> <span data-i18n="logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="language-selector">
+                <select id="languageSelect" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 data-i18n="bookAppointment">Book Appointment</h2>
+                <button class="btn btn-primary" onclick="showBookAppointmentForm()" data-i18n="newAppointment">New Appointment</button>
+            </div>
+
+            <!-- Enhanced Appointment Booking Form -->
+            <div id="appointmentFormCard" class="card" style="display: none;">
+                <h3 data-i18n="appointmentDetails">Appointment Details</h3>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label data-i18n="describeProblem">Describe Your Problem</label>
+                        <textarea id="problemDescription" name="problemDescription" rows="4" required 
+                                  data-i18n-placeholder="problemPlaceholder" 
+                                  placeholder="Please describe your health problem or symptoms in detail..."></textarea>
+                        <small class="form-hint">Our system will automatically assign the best hospital and doctor for your condition.</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="date">Preferred Date</label>
+                            <input type="date" id="appointmentDate" name="date" min="">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="time">Preferred Time (Optional)</label>
+                            <select id="preferredTime" name="preferredTime">
+                                <option value="" data-i18n="selectTime">Any Time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" data-i18n="bookAppointment">Book Appointment</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAppointmentForm()" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Appointments List -->
+            <div class="card">
+                <h3 data-i18n="myAppointments">My Appointments</h3>
+                <div id="appointmentsList" class="appointments-list">
+                    <p data-i18n="loading">Loading...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Smart Hospital Portal. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/voiceCall.js"></script>
+    <script src="/js/appointments.js"></script>
+</body>
+</html>
+
