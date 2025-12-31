@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Hospital Web Portal
 
 A comprehensive web portal prototype for patient convenience and hospital data management.
@@ -94,3 +95,6 @@ smart-hospital-portal/
 - Uses mock data for demonstration purposes
 - Google Maps API requires a valid API key
 
+=======
+# Tejus-
+>>>>>>> 324c867b3819ab323b6fe865880aef1f1cd79f05
